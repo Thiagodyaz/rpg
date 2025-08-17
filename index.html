@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reinos de Aethermoor - RPG Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        .fantasy-font { font-family: 'Cinzel', serif; }
+        .text-font { font-family: 'Crimson Text', serif; }
+        
+        .scroll-bg {
+            background: linear-gradient(45deg, #f4f1e8, #e8dcc0);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(160, 82, 45, 0.1) 0%, transparent 50%);
+        }
+        
+        .parchment {
+            background: linear-gradient(135deg, #f5f2e8 0%, #e8dcc0 100%);
+            box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.1);
+        }
+        
+        .dice-animation {
+            animation: roll 0.5s ease-in-out;
+        }
+        
+        @keyframes roll {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .kingdom-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,235,220,0.9) 100%);
+        }
+        
+        .kingdom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .stat-bar {
+            background: linear-gradient(90deg, #8B4513 0%, #D2691E  100%);
+            height: 8px;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .magic-glow {
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(138, 43, 226, 0.3); }
+            to { box-shadow: 0 0 30px rgba(138, 43, 226, 0.6); }
+        }
+    </style>
+</head>
+<body class="scroll-bg min-h-screen text-font">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-amber-900 via-yellow-800 to-amber-900 text-white py-6 shadow-2xl">
+        <div class="container mx-auto px-4">
+            <h1 class="fantasy-font text-4xl md:text-6xl font-bold text-center mb-2">⚔️ REINOS DE AETHERMOOR ⚔️</h1>
+            <p class="text-center text-xl opacity-90">RPG de Mesa Digital - Mundo de Fantasia Medieval</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-amber-800 text-white py-3 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-2 md:gap-4">
+                <button onclick="showSection('world')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">🗺️ Mundo</button>
+                <button onclick="showSection('races')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">🧝 Raças</button>
+                <button onclick="showSection('classes')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">⚔️ Classes</button>
+                <button onclick="showSection('character')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">📋 Personagem</button>
+                <button onclick="showSection('combat')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">⚔️ Combate</button>
+                <button onclick="showSection('magic')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">🔮 Magia</button>
+                <button onclick="showSection('campaign')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">📖 Campanha</button>
+                <button onclick="showSection('party')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">👥 Grupo</button>
+                <button onclick="showSection('equipment')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">⚔️ Equipamentos</button>
+                <button onclick="showSection('monsters')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">👹 Monstros</button>
+                <button onclick="showSection('manual')" class="nav-btn px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">📚 Manual</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- World Section -->
+        <div id="world" class="section">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">🗺️ O Mundo de Aethermoor</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-2xl font-bold text-amber-800 mb-4">🏰 Reino de Valdris</h3>
+                        <p class="mb-3"><strong>Capital:</strong> Pedra Dourada</p>
+                        <p class="mb-3"><strong>Governo:</strong> Monarquia Feudal</p>
+                        <p class="mb-3"><strong>População:</strong> Principalmente humanos</p>
+                        <p class="text-sm">O mais poderoso reino humano, conhecido por seus cavaleiros dourados e fortalezas impenetráveis. Rica em ouro e ferro.</p>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-2xl font-bold text-green-800 mb-4">🌲 Reino Élfico de Silvandor</h3>
+                        <p class="mb-3"><strong>Capital:</strong> Lua Prateada</p>
+                        <p class="mb-3"><strong>Governo:</strong> Conselho dos Anciãos</p>
+                        <p class="mb-3"><strong>População:</strong> Elfos e meio-elfos</p>
+                        <p class="text-sm">Nas florestas ancestrais, os elfos guardam segredos milenares da magia arcana e vivem em harmonia com a natureza.</p>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-2xl font-bold text-gray-700 mb-4">⛏️ Clãs Anões de Pedra Férrea</h3>
+                        <p class="mb-3"><strong>Capital:</strong> Forja Eterna</p>
+                        <p class="mb-3"><strong>Governo:</strong> Confederação de Clãs</p>
+                        <p class="mb-3"><strong>População:</strong> Anões</p>
+                        <p class="text-sm">Mestres ferreiros e mineradores, vivem nas montanhas criando as melhores armas e armaduras do continente.</p>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-2xl font-bold text-red-800 mb-4">🔥 Império Sombrio de Morghul</h3>
+                        <p class="mb-3"><strong>Capital:</strong> Torre Negra</p>
+                        <p class="mb-3"><strong>Governo:</strong> Império Teocrático</p>
+                        <p class="mb-3"><strong>População:</strong> Orcs, goblins, humanos corrompidos</p>
+                        <p class="text-sm">Império maligno comandado pelo Lorde Sombrio, busca dominar todo Aethermoor através da magia negra.</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 p-6 rounded-lg border-2 border-amber-200">
+                    <h3 class="fantasy-font text-2xl font-bold text-amber-900 mb-4">📜 História de Aethermoor</h3>
+                    <div class="space-y-4 text-sm">
+                        <p><strong>Era Primordial (0-500):</strong> Criação do mundo pelos Deuses Antigos. Nascimento das primeiras raças.</p>
+                        <p><strong>Era dos Heróis (500-1200):</strong> Grandes guerras entre luz e trevas. Forjamento das Relíquias Sagradas.</p>
+                        <p><strong>Era dos Reinos (1200-1800):</strong> Estabelecimento dos grandes reinos. Tratados de paz e comércio.</p>
+                        <p><strong>Era Atual (1800+):</strong> Tensões crescentes. O Lorde Sombrio desperta. Nova era de conflitos se aproxima.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Races Section -->
+        <div id="races" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">🧝 Raças Jogáveis</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-blue-800 mb-3">👤 Humanos</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Bônus:</strong> +2 em qualquer atributo</p>
+                            <p><strong>Habilidade:</strong> Adaptabilidade</p>
+                            <p><strong>Vida:</strong> 80-100 anos</p>
+                            <p>Versáteis e ambiciosos, dominam a política e o comércio.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-green-800 mb-3">🧝 Elfos</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Bônus:</strong> +3 Agilidade, +2 Inteligência</p>
+                            <p><strong>Habilidade:</strong> Visão Noturna, Resistência à Magia</p>
+                            <p><strong>Vida:</strong> 800-1000 anos</p>
+                            <p>Sábios e graciosos, mestres da magia arcana.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-gray-700 mb-3">🧔 Anões</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Bônus:</strong> +3 Força, +2 Resistência</p>
+                            <p><strong>Habilidade:</strong> Resistência a Venenos, Forjaria</p>
+                            <p><strong>Vida:</strong> 300-400 anos</p>
+                            <p>Robustos e leais, mestres da forja e mineração.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-red-700 mb-3">👹 Orcs</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Bônus:</strong> +4 Força, +1 Resistência</p>
+                            <p><strong>Habilidade:</strong> Fúria Berserker, Intimidação</p>
+                            <p><strong>Vida:</strong> 60-80 anos</p>
+                            <p>Guerreiros ferozes com força descomunal.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-yellow-700 mb-3">👺 Goblins</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Bônus:</strong> +4 Agilidade, +1 Sorte</p>
+                            <p><strong>Habilidade:</strong> Furtividade, Armadilhas</p>
+                            <p><strong>Vida:</strong> 40-60 anos</p>
+                            <p>Pequenos e astutos, especialistas em stealth.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-purple-700 mb-3">🌟 Meio-Elfos</h3>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Bônus:</strong> +2 Carisma, +1 Agilidade, +1 Inteligência</p>
+                            <p><strong>Habilidade:</strong> Diplomacia, Visão Noturna Parcial</p>
+                            <p><strong>Vida:</strong> 150-200 anos</p>
+                            <p>Equilibram a sabedoria élfica com a adaptabilidade humana.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classes Section -->
+        <div id="classes" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">⚔️ Classes de Personagem</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-red-800 mb-3">⚔️ Guerreiro</h3>
+                        <p class="text-sm mb-3">Mestre do combate corpo a corpo, especialista em armas e armaduras.</p>
+                        <div class="space-y-1 text-xs">
+                            <p><strong>Atributo Principal:</strong> Força</p>
+                            <p><strong>Vida Base:</strong> 12 + Resistência</p>
+                            <p><strong>Habilidades:</strong> Ataque Duplo, Bloqueio, Intimidar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-blue-800 mb-3">🔮 Mago</h3>
+                        <p class="text-sm mb-3">Manipulador das forças arcanas, capaz de conjurar magias devastadoras.</p>
+                        <div class="space-y-1 text-xs">
+                            <p><strong>Atributo Principal:</strong> Inteligência</p>
+                            <p><strong>Vida Base:</strong> 6 + Resistência</p>
+                            <p><strong>Habilidades:</strong> Conjuração, Identificar Magia, Escudo Arcano</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-yellow-800 mb-3">🏹 Caçador</h3>
+                        <p class="text-sm mb-3">Especialista em combate à distância e sobrevivência na natureza.</p>
+                        <div class="space-y-1 text-xs">
+                            <p><strong>Atributo Principal:</strong> Agilidade</p>
+                            <p><strong>Vida Base:</strong> 10 + Resistência</p>
+                            <p><strong>Habilidades:</strong> Tiro Certeiro, Rastreamento, Sobrevivência</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-gray-700 mb-3">🗡️ Ladino</h3>
+                        <p class="text-sm mb-3">Mestre da furtividade, especialista em ataques surpresa e habilidades sociais.</p>
+                        <div class="space-y-1 text-xs">
+                            <p><strong>Atributo Principal:</strong> Agilidade</p>
+                            <p><strong>Vida Base:</strong> 8 + Resistência</p>
+                            <p><strong>Habilidades:</strong> Ataque Furtivo, Desarmar Armadilhas, Persuasão</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-white-800 mb-3">✨ Clérigo</h3>
+                        <p class="text-sm mb-3">Servo dos deuses, capaz de curar aliados e banir mortos-vivos.</p>
+                        <div class="space-y-1 text-xs">
+                            <p><strong>Atributo Principal:</strong> Carisma</p>
+                            <p><strong>Vida Base:</strong> 9 + Resistência</p>
+                            <p><strong>Habilidades:</strong> Cura Divina, Banir Mortos-vivos, Bênção</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <h3 class="fantasy-font text-xl font-bold text-purple-800 mb-3">💀 Necromante</h3>
+                        <p class="text-sm mb-3">Manipulador da morte, capaz de controlar mortos-vivos e drenar vida.</p>
+                        <div class="space-y-1 text-xs">
+                            <p><strong>Atributo Principal:</strong> Inteligência</p>
+                            <p><strong>Vida Base:</strong> 7 + Resistência</p>
+                            <p><strong>Habilidades:</strong> Animar Mortos, Drenar Vida, Medo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Creation Section -->
+        <div id="character" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">📋 Criação de Personagem</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block font-bold mb-2">Nome do Personagem:</label>
+                            <input type="text" id="charName" class="w-full p-3 border-2 border-amber-300 rounded-lg" placeholder="Digite o nome...">
+                        </div>
+                        
+                        <div>
+                            <label class="block font-bold mb-2">Raça:</label>
+                            <select id="charRace" class="w-full p-3 border-2 border-amber-300 rounded-lg" onchange="updateRaceBonuses()">
+                                <option value="">Selecione uma raça</option>
+                                <option value="humano">Humano</option>
+                                <option value="elfo">Elfo</option>
+                                <option value="anao">Anão</option>
+                                <option value="orc">Orc</option>
+                                <option value="goblin">Goblin</option>
+                                <option value="meio-elfo">Meio-Elfo</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block font-bold mb-2">Classe:</label>
+                            <select id="charClass" class="w-full p-3 border-2 border-amber-300 rounded-lg" onchange="updateClassBonuses()">
+                                <option value="">Selecione uma classe</option>
+                                <option value="guerreiro">Guerreiro</option>
+                                <option value="mago">Mago</option>
+                                <option value="cacador">Caçador</option>
+                                <option value="ladino">Ladino</option>
+                                <option value="clerigo">Clérigo</option>
+                                <option value="necromante">Necromante</option>
+                            </select>
+                        </div>
+                        
+                        <button onclick="rollStats()" class="w-full bg-amber-700 text-white py-3 px-6 rounded-lg hover:bg-amber-800 transition-colors font-bold">
+                            🎲 Rolar Atributos (4d6, descartar menor)
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h3 class="fantasy-font text-2xl font-bold text-amber-800">Atributos</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Força:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="strValue" class="w-8 text-center font-bold">10</span>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div id="strBar" class="stat-bar w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Agilidade:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="agiValue" class="w-8 text-center font-bold">10</span>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div id="agiBar" class="stat-bar w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Inteligência:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="intValue" class="w-8 text-center font-bold">10</span>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div id="intBar" class="stat-bar w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Carisma:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="chaValue" class="w-8 text-center font-bold">10</span>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div id="chaBar" class="stat-bar w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Resistência:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="resValue" class="w-8 text-center font-bold">10</span>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div id="resBar" class="stat-bar w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Sorte:</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="lucValue" class="w-8 text-center font-bold">10</span>
+                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                        <div id="lucBar" class="stat-bar w-1/2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-amber-50 rounded-lg border-2 border-amber-200">
+                            <h4 class="font-bold mb-2">Informações do Personagem:</h4>
+                            <div id="charInfo" class="text-sm space-y-1">
+                                <p><strong>Nível:</strong> 1</p>
+                                <p><strong>Pontos de Vida:</strong> <span id="hpValue">10</span></p>
+                                <p><strong>Classe de Armadura:</strong> <span id="acValue">10</span></p>
+                                <p><strong>Modificador de Ataque:</strong> <span id="attackMod">+0</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button onclick="saveCharacter()" class="bg-green-700 text-white py-3 px-8 rounded-lg hover:bg-green-800 transition-colors font-bold mr-4">
+                        💾 Salvar Personagem
+                    </button>
+                    <button onclick="generateCharacterSheet()" class="bg-blue-700 text-white py-3 px-8 rounded-lg hover:bg-blue-800 transition-colors font-bold">
+                        📄 Gerar Ficha Completa
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Combat Section -->
+        <div id="combat" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">⚔️ Sistema de Combate</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-red-50 p-6 rounded-lg border-2 border-red-200">
+                            <h3 class="fantasy-font text-2xl font-bold text-red-800 mb-4">🎲 Rolagem de Combate</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Tipo de Rolagem:</label>
+                                    <select id="rollType" class="w-full p-3 border-2 border-red-300 rounded-lg">
+                                        <option value="attack">Ataque (d20 + mod)</option>
+                                        <option value="damage">Dano (depende da arma)</option>
+                                        <option value="initiative">Iniciativa (d20 + agi)</option>
+                                        <option value="save">Teste de Resistência</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2">Modificador:</label>
+                                    <input type="number" id="rollModifier" class="w-full p-3 border-2 border-red-300 rounded-lg" value="0">
+                                </div>
+                                
+                                <button onclick="rollCombat()" class="w-full bg-red-700 text-white py-3 px-6 rounded-lg hover:bg-red-800 transition-colors font-bold">
+                                    🎲 Rolar Dados
+                                </button>
+                                
+                                <div id="combatResult" class="p-4 bg-white rounded-lg border-2 border-red-300 min-h-[100px] flex items-center justify-center text-center">
+                                    <span class="text-gray-500">Resultado aparecerá aqui</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+                            <h3 class="fantasy-font text-xl font-bold text-blue-800 mb-3">📋 Ordem de Combate</h3>
+                            <div class="space-y-2">
+                                <input type="text" id="initiativeChar" placeholder="Nome do personagem" class="w-full p-2 border rounded">
+                                <div class="flex gap-2">
+                                    <input type="number" id="initiativeRoll" placeholder="Iniciativa" class="flex-1 p-2 border rounded">
+                                    <button onclick="addToInitiative()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Adicionar</button>
+                                </div>
+                            </div>
+                            <div id="initiativeOrder" class="mt-4 space-y-1"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-amber-50 p-6 rounded-lg border-2 border-amber-200">
+                            <h3 class="fantasy-font text-xl font-bold text-amber-800 mb-4">⚔️ Regras de Combate</h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <strong>1. Iniciativa:</strong> Role 1d20 + Agilidade. Ordem decrescente.
+                                </div>
+                                <div>
+                                    <strong>2. Ações por Turno:</strong>
+                                    <ul class="ml-4 list-disc">
+                                        <li>1 Ação (atacar, conjurar, etc.)</li>
+                                        <li>1 Movimento (até velocidade)</li>
+                                        <li>1 Ação Bônus (se disponível)</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <strong>3. Ataque:</strong> 1d20 + mod. ataque vs CA do alvo
+                                </div>
+                                <div>
+                                    <strong>4. Crítico:</strong> Natural 20 = dano dobrado
+                                </div>
+                                <div>
+                                    <strong>5. Falha Crítica:</strong> Natural 1 = consequência negativa
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+                            <h3 class="fantasy-font text-xl font-bold text-green-800 mb-4">🗡️ Tabela de Armas</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span>Espada Longa:</span> <span>1d8+For</span></div>
+                                <div class="flex justify-between"><span>Machado de Guerra:</span> <span>1d10+For</span></div>
+                                <div class="flex justify-between"><span>Arco Longo:</span> <span>1d8+Agi</span></div>
+                                <div class="flex justify-between"><span>Adaga:</span> <span>1d4+Agi</span></div>
+                                <div class="flex justify-between"><span>Martelo de Guerra:</span> <span>1d8+For</span></div>
+                                <div class="flex justify-between"><span>Besta:</span> <span>1d10+Agi</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-6 rounded-lg border-2 border-purple-200">
+                            <h3 class="fantasy-font text-xl font-bold text-purple-800 mb-4">🛡️ Classe de Armadura</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span>Sem Armadura:</span> <span>10 + Agi</span></div>
+                                <div class="flex justify-between"><span>Armadura de Couro:</span> <span>11 + Agi</span></div>
+                                <div class="flex justify-between"><span>Cota de Malha:</span> <span>13 + Agi (max 2)</span></div>
+                                <div class="flex justify-between"><span>Armadura de Placas:</span> <span>18</span></div>
+                                <div class="flex justify-between"><span>Escudo:</span> <span>+2 CA</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Magic Section -->
+        <div id="magic" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">🔮 Sistema de Magia</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="magic-glow p-6 rounded-lg bg-gradient-to-br from-purple-100 to-blue-100">
+                            <h3 class="fantasy-font text-2xl font-bold text-purple-800 mb-4">✨ Conjurar Magia</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Escola de Magia:</label>
+                                    <select id="magicSchool" class="w-full p-3 border-2 border-purple-300 rounded-lg" onchange="updateSpells()">
+                                        <option value="">Selecione uma escola</option>
+                                        <option value="evocacao">Evocação (Dano)</option>
+                                        <option value="abjuracao">Abjuração (Proteção)</option>
+                                        <option value="conjuracao">Conjuração (Invocação)</option>
+                                        <option value="encantamento">Encantamento (Mental)</option>
+                                        <option value="ilusao">Ilusão (Engano)</option>
+                                        <option value="necromancia">Necromancia (Morte)</option>
+                                        <option value="transmutacao">Transmutação (Mudança)</option>
+                                        <option value="adivinhacao">Adivinhação (Conhecimento)</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2">Magia:</label>
+                                    <select id="spellSelect" class="w-full p-3 border-2 border-purple-300 rounded-lg">
+                                        <option value="">Selecione uma magia</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2">Nível da Magia:</label>
+                                    <select id="spellLevel" class="w-full p-3 border-2 border-purple-300 rounded-lg">
+                                        <option value="1">Nível 1</option>
+                                        <option value="2">Nível 2</option>
+                                        <option value="3">Nível 3</option>
+                                        <option value="4">Nível 4</option>
+                                        <option value="5">Nível 5</option>
+                                    </select>
+                                </div>
+                                
+                                <button onclick="castSpell()" class="w-full bg-purple-700 text-white py-3 px-6 rounded-lg hover:bg-purple-800 transition-colors font-bold">
+                                    🔮 Conjurar Magia
+                                </button>
+                                
+                                <div id="spellResult" class="p-4 bg-white rounded-lg border-2 border-purple-300 min-h-[100px] flex items-center justify-center text-center">
+                                    <span class="text-gray-500">Resultado da magia aparecerá aqui</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+                            <h3 class="fantasy-font text-xl font-bold text-blue-800 mb-4">📚 Grimório - Magias por Escola</h3>
+                            
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <strong class="text-red-600">Evocação:</strong>
+                                    <ul class="ml-4 list-disc">
+                                        <li>Míssil Mágico (1d4+1 por míssil)</li>
+                                        <li>Bola de Fogo (8d6 dano)</li>
+                                        <li>Raio (10d6 dano)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <strong class="text-blue-600">Abjuração:</strong>
+                                    <ul class="ml-4 list-disc">
+                                        <li>Escudo Mágico (+4 CA)</li>
+                                        <li>Proteção contra Mal</li>
+                                        <li>Dissipar Magia</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <strong class="text-green-600">Conjuração:</strong>
+                                    <ul class="ml-4 list-disc">
+                                        <li>Invocar Familiar</li>
+                                        <li>Portal Dimensional</li>
+                                        <li>Invocar Elemental</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <strong class="text-purple-600">Necromancia:</strong>
+                                    <ul class="ml-4 list-disc">
+                                        <li>Drenar Vida (1d6+nível)</li>
+                                        <li>Animar Mortos</li>
+                                        <li>Círculo da Morte</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-6 rounded-lg border-2 border-yellow-200">
+                            <h3 class="fantasy-font text-xl font-bold text-yellow-800 mb-4">⚡ Regras de Magia</h3>
+                            <div class="space-y-2 text-sm">
+                                <p><strong>Teste de Conjuração:</strong> 1d20 + Inteligência vs CD da magia</p>
+                                <p><strong>Pontos de Mana:</strong> Inteligência × Nível do personagem</p>
+                                <p><strong>Custo:</strong> Nível da magia × 2 pontos de mana</p>
+                                <p><strong>Falha Crítica:</strong> Natural 1 = Surto mágico (tabela aleatória)</p>
+                                <p><strong>Crítico:</strong> Natural 20 = Efeito maximizado</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-red-50 p-6 rounded-lg border-2 border-red-200">
+                            <h3 class="fantasy-font text-xl font-bold text-red-800 mb-4">💥 Tabela de Surtos Mágicos</h3>
+                            <button onclick="rollMagicSurge()" class="w-full bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700 mb-3">
+                                🎲 Rolar Surto Mágico
+                            </button>
+                            <div id="magicSurgeResult" class="text-sm p-3 bg-white rounded border">
+                                Clique no botão para rolar um surto mágico
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Party Management Section -->
+        <div id="party" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">👥 Gerenciamento do Grupo</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-blue-800 mb-4">⚙️ Configurações do Grupo</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block font-bold mb-2">Número de Jogadores:</label>
+                                <select id="playerCount" class="w-full p-3 border-2 border-blue-300 rounded-lg" onchange="updatePlayerSlots()">
+                                    <option value="1">1 Jogador</option>
+                                    <option value="2">2 Jogadores</option>
+                                    <option value="3">3 Jogadores</option>
+                                    <option value="4">4 Jogadores</option>
+                                    <option value="5">5 Jogadores</option>
+                                    <option value="6">6 Jogadores</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block font-bold mb-2">Nome da Campanha:</label>
+                                <input type="text" id="campaignName" class="w-full p-3 border-2 border-blue-300 rounded-lg" placeholder="Digite o nome da campanha...">
+                            </div>
+                            
+                            <button onclick="initializeParty()" class="w-full bg-blue-700 text-white py-3 px-6 rounded-lg hover:bg-blue-800 transition-colors font-bold">
+                                🎲 Inicializar Grupo
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-green-800 mb-4">📊 Status do Grupo</h3>
+                        
+                        <div id="partyStats" class="space-y-3">
+                            <div class="text-center text-gray-500">Configure o grupo primeiro</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="partyMembers" class="space-y-6">
+                    <!-- Party members will be dynamically generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipment Section -->
+        <div id="equipment" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">⚔️ Sistema de Equipamentos</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-amber-50 p-6 rounded-lg border-2 border-amber-200">
+                            <h3 class="fantasy-font text-2xl font-bold text-amber-800 mb-4">👤 Selecionar Personagem</h3>
+                            
+                            <div class="space-y-4">
+                                <select id="equipCharSelect" class="w-full p-3 border-2 border-amber-300 rounded-lg" onchange="loadCharacterEquipment()">
+                                    <option value="">Selecione um personagem</option>
+                                </select>
+                                
+                                <div id="selectedCharInfo" class="p-4 bg-white rounded-lg border-2 border-amber-300 min-h-[100px]">
+                                    <span class="text-gray-500">Selecione um personagem para ver seus equipamentos</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-6 rounded-lg border-2 border-purple-200">
+                            <h3 class="fantasy-font text-xl font-bold text-purple-800 mb-4">🎒 Inventário</h3>
+                            
+                            <div id="characterInventory" class="space-y-2 max-h-60 overflow-y-auto">
+                                <div class="text-center text-gray-500">Nenhum personagem selecionado</div>
+                            </div>
+                            
+                            <button onclick="addRandomItem()" class="w-full mt-4 bg-purple-700 text-white py-2 px-4 rounded-lg hover:bg-purple-800 transition-colors">
+                                🎲 Adicionar Item Aleatório
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-red-50 p-6 rounded-lg border-2 border-red-200">
+                            <h3 class="fantasy-font text-xl font-bold text-red-800 mb-4">⚔️ Equipamentos Disponíveis</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Categoria:</label>
+                                    <select id="equipCategory" class="w-full p-3 border-2 border-red-300 rounded-lg" onchange="updateEquipmentList()">
+                                        <option value="weapons">Armas</option>
+                                        <option value="armor">Armaduras</option>
+                                        <option value="accessories">Acessórios</option>
+                                        <option value="consumables">Consumíveis</option>
+                                    </select>
+                                </div>
+                                
+                                <div id="equipmentList" class="space-y-2 max-h-60 overflow-y-auto">
+                                    <!-- Equipment items will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+                            <h3 class="fantasy-font text-xl font-bold text-blue-800 mb-4">📈 Bônus de Equipamentos</h3>
+                            
+                            <div id="equipmentBonuses" class="space-y-2 text-sm">
+                                <div class="text-center text-gray-500">Selecione um personagem para ver os bônus</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monsters Section -->
+        <div id="monsters" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">👹 Bestiário de Aethermoor</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-red-50 p-6 rounded-lg border-2 border-red-200">
+                            <h3 class="fantasy-font text-2xl font-bold text-red-800 mb-4">🎲 Gerador de Monstros</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Nível do Desafio:</label>
+                                    <select id="monsterCR" class="w-full p-3 border-2 border-red-300 rounded-lg">
+                                        <option value="1">CR 1 (Fácil)</option>
+                                        <option value="3">CR 3 (Médio)</option>
+                                        <option value="5">CR 5 (Difícil)</option>
+                                        <option value="8">CR 8 (Muito Difícil)</option>
+                                        <option value="12">CR 12 (Mortal)</option>
+                                        <option value="15">CR 15 (Lendário)</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2">Tipo de Criatura:</label>
+                                    <select id="monsterType" class="w-full p-3 border-2 border-red-300 rounded-lg">
+                                        <option value="humanoid">Humanóide</option>
+                                        <option value="beast">Fera</option>
+                                        <option value="undead">Morto-vivo</option>
+                                        <option value="dragon">Dragão</option>
+                                        <option value="elemental">Elemental</option>
+                                        <option value="fiend">Demônio</option>
+                                        <option value="giant">Gigante</option>
+                                    </select>
+                                </div>
+                                
+                                <button onclick="generateMonster()" class="w-full bg-red-700 text-white py-3 px-6 rounded-lg hover:bg-red-800 transition-colors font-bold">
+                                    🎲 Gerar Monstro
+                                </button>
+                                
+                                <div id="generatedMonster" class="p-4 bg-white rounded-lg border-2 border-red-300 min-h-[200px]">
+                                    <span class="text-gray-500">Monstro gerado aparecerá aqui</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border-2 border-gray-200">
+                            <h3 class="fantasy-font text-xl font-bold text-gray-800 mb-4">📚 Bestiário Completo</h3>
+                            
+                            <div class="space-y-4 max-h-96 overflow-y-auto">
+                                <div class="monster-entry p-3 bg-white rounded border">
+                                    <h4 class="font-bold text-red-700">🐺 Lobo Gigante (CR 1)</h4>
+                                    <div class="text-sm space-y-1">
+                                        <p><strong>PV:</strong> 22 (4d8+4)</p>
+                                        <p><strong>CA:</strong> 13</p>
+                                        <p><strong>Ataque:</strong> Mordida +4 (1d8+2)</p>
+                                        <p><strong>Habilidades:</strong> Faro Aguçado, Ataque em Matilha</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="monster-entry p-3 bg-white rounded border">
+                                    <h4 class="font-bold text-purple-700">💀 Esqueleto Guerreiro (CR 2)</h4>
+                                    <div class="text-sm space-y-1">
+                                        <p><strong>PV:</strong> 32 (5d8+10)</p>
+                                        <p><strong>CA:</strong> 15 (Armadura de Couro)</p>
+                                        <p><strong>Ataque:</strong> Espada +5 (1d8+3)</p>
+                                        <p><strong>Resistências:</strong> Imune a veneno, charme</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="monster-entry p-3 bg-white rounded border">
+                                    <h4 class="font-bold text-green-700">🧌 Troll Regenerativo (CR 5)</h4>
+                                    <div class="text-sm space-y-1">
+                                        <p><strong>PV:</strong> 84 (8d12+32)</p>
+                                        <p><strong>CA:</strong> 15</p>
+                                        <p><strong>Ataque:</strong> Garras +7 (2d6+4)</p>
+                                        <p><strong>Habilidades:</strong> Regeneração 10 PV/turno</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="monster-entry p-3 bg-white rounded border">
+                                    <h4 class="font-bold text-red-700">🐉 Dragão Jovem (CR 8)</h4>
+                                    <div class="text-sm space-y-1">
+                                        <p><strong>PV:</strong> 152 (16d12+48)</p>
+                                        <p><strong>CA:</strong> 18</p>
+                                        <p><strong>Ataque:</strong> Mordida +10 (2d10+6), Sopro de Fogo (6d6)</p>
+                                        <p><strong>Habilidades:</strong> Voo, Presença Aterrorizante</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="monster-entry p-3 bg-white rounded border">
+                                    <h4 class="font-bold text-black">👑 Lorde Sombrio (CR 15)</h4>
+                                    <div class="text-sm space-y-1">
+                                        <p><strong>PV:</strong> 285 (30d8+150)</p>
+                                        <p><strong>CA:</strong> 20</p>
+                                        <p><strong>Ataque:</strong> Lâmina Sombria +15 (2d8+8), Magias 9º nível</p>
+                                        <p><strong>Habilidades:</strong> Resistência Mágica, Aura de Medo</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-6 rounded-lg border-2 border-yellow-200">
+                            <h3 class="fantasy-font text-xl font-bold text-yellow-800 mb-4">💰 Recompensas de Combate</h3>
+                            
+                            <button onclick="generateCombatRewards()" class="w-full bg-yellow-700 text-white py-3 px-6 rounded-lg hover:bg-yellow-800 transition-colors font-bold mb-4">
+                                🎲 Gerar Recompensas
+                            </button>
+                            
+                            <div id="combatRewards" class="p-4 bg-white rounded-lg border-2 border-yellow-300 min-h-[100px]">
+                                <span class="text-gray-500">Recompensas de combate aparecerão aqui</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaign Section -->
+        <div id="campaign" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">📖 Gerador de Campanhas</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+                            <h3 class="fantasy-font text-2xl font-bold text-green-800 mb-4">🎲 Gerador de Aventuras</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Tipo de Aventura:</label>
+                                    <select id="adventureType" class="w-full p-3 border-2 border-green-300 rounded-lg">
+                                        <option value="dungeon">Exploração de Masmorra</option>
+                                        <option value="political">Intriga Política</option>
+                                        <option value="war">Campanha de Guerra</option>
+                                        <option value="mystery">Mistério/Investigação</option>
+                                        <option value="survival">Sobrevivência</option>
+                                        <option value="epic">Aventura Épica</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2">Nível dos Personagens:</label>
+                                    <select id="partyLevel" class="w-full p-3 border-2 border-green-300 rounded-lg">
+                                        <option value="1-3">Iniciante (1-3)</option>
+                                        <option value="4-6">Intermediário (4-6)</option>
+                                        <option value="7-10">Avançado (7-10)</option>
+                                        <option value="11-15">Heroico (11-15)</option>
+                                        <option value="16-20">Lendário (16-20)</option>
+                                    </select>
+                                </div>
+                                
+                                <button onclick="generateAdventure()" class="w-full bg-green-700 text-white py-3 px-6 rounded-lg hover:bg-green-800 transition-colors font-bold">
+                                    🎲 Gerar Aventura
+                                </button>
+                                
+                                <div id="adventureResult" class="p-4 bg-white rounded-lg border-2 border-green-300 min-h-[200px]">
+                                    <span class="text-gray-500">Sua aventura gerada aparecerá aqui</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-6 rounded-lg border-2 border-purple-200">
+                            <h3 class="fantasy-font text-xl font-bold text-purple-800 mb-4">👥 Gerador de NPCs</h3>
+                            
+                            <button onclick="generateNPC()" class="w-full bg-purple-700 text-white py-3 px-6 rounded-lg hover:bg-purple-800 transition-colors font-bold mb-4">
+                                🎲 Gerar NPC Aleatório
+                            </button>
+                            
+                            <div id="npcResult" class="p-4 bg-white rounded-lg border-2 border-purple-300 min-h-[150px]">
+                                <span class="text-gray-500">NPC gerado aparecerá aqui</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-red-50 p-6 rounded-lg border-2 border-red-200">
+                            <h3 class="fantasy-font text-xl font-bold text-red-800 mb-4">👹 Gerador de Encontros</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Dificuldade:</label>
+                                    <select id="encounterDifficulty" class="w-full p-3 border-2 border-red-300 rounded-lg">
+                                        <option value="easy">Fácil</option>
+                                        <option value="medium">Médio</option>
+                                        <option value="hard">Difícil</option>
+                                        <option value="deadly">Mortal</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2">Ambiente:</label>
+                                    <select id="encounterEnvironment" class="w-full p-3 border-2 border-red-300 rounded-lg">
+                                        <option value="forest">Floresta</option>
+                                        <option value="dungeon">Masmorra</option>
+                                        <option value="city">Cidade</option>
+                                        <option value="mountain">Montanha</option>
+                                        <option value="swamp">Pântano</option>
+                                        <option value="desert">Deserto</option>
+                                    </select>
+                                </div>
+                                
+                                <button onclick="generateEncounter()" class="w-full bg-red-700 text-white py-3 px-6 rounded-lg hover:bg-red-800 transition-colors font-bold">
+                                    🎲 Gerar Encontro
+                                </button>
+                                
+                                <div id="encounterResult" class="p-4 bg-white rounded-lg border-2 border-red-300 min-h-[150px]">
+                                    <span class="text-gray-500">Encontro gerado aparecerá aqui</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-6 rounded-lg border-2 border-yellow-200">
+                            <h3 class="fantasy-font text-xl font-bold text-yellow-800 mb-4">💰 Gerador de Tesouros</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-2">Tipo de Tesouro:</label>
+                                    <select id="treasureType" class="w-full p-3 border-2 border-yellow-300 rounded-lg">
+                                        <option value="individual">Individual</option>
+                                        <option value="hoard">Tesouro de Dragão</option>
+                                        <option value="magic">Itens Mágicos</option>
+                                        <option value="artifact">Artefatos Lendários</option>
+                                    </select>
+                                </div>
+                                
+                                <button onclick="generateTreasure()" class="w-full bg-yellow-700 text-white py-3 px-6 rounded-lg hover:bg-yellow-800 transition-colors font-bold">
+                                    🎲 Gerar Tesouro
+                                </button>
+                                
+                                <div id="treasureResult" class="p-4 bg-white rounded-lg border-2 border-yellow-300 min-h-[150px]">
+                                    <span class="text-gray-500">Tesouro gerado aparecerá aqui</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+                            <h3 class="fantasy-font text-xl font-bold text-blue-800 mb-4">🎲 Eventos Aleatórios</h3>
+                            
+                            <button onclick="generateRandomEvent()" class="w-full bg-blue-700 text-white py-3 px-6 rounded-lg hover:bg-blue-800 transition-colors font-bold mb-4">
+                                🎲 Evento Aleatório
+                            </button>
+                            
+                            <div id="eventResult" class="p-4 bg-white rounded-lg border-2 border-blue-300 min-h-[100px]">
+                                <span class="text-gray-500">Evento aleatório aparecerá aqui</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Section -->
+        <div id="manual" class="section hidden">
+            <div class="parchment rounded-xl p-8 mb-8 shadow-2xl">
+                <h2 class="fantasy-font text-4xl font-bold text-amber-900 mb-6 text-center">📚 Manual Completo - Reinos de Aethermoor</h2>
+                
+                <div class="space-y-8">
+                    <div class="bg-amber-50 p-6 rounded-lg border-2 border-amber-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-amber-800 mb-4">📖 Índice do Manual</h3>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-bold mb-2">Parte I - Fundamentos</h4>
+                                <ul class="space-y-1 ml-4">
+                                    <li>• Capítulo 1: O Mundo de Aethermoor</li>
+                                    <li>• Capítulo 2: Raças Jogáveis</li>
+                                    <li>• Capítulo 3: Classes de Personagem</li>
+                                    <li>• Capítulo 4: Criação de Personagem</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">Parte II - Regras</h4>
+                                <ul class="space-y-1 ml-4">
+                                    <li>• Capítulo 5: Sistema de Combate</li>
+                                    <li>• Capítulo 6: Magia e Conjuração</li>
+                                    <li>• Capítulo 7: Equipamentos e Itens</li>
+                                    <li>• Capítulo 8: Aventuras e Campanhas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-blue-800 mb-4">⚡ Regras Básicas</h3>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-base mb-2">Sistema de Dados</h4>
+                                <p>Reinos de Aethermoor usa principalmente o d20 (dado de 20 faces) para testes de habilidade, ataques e salvaguardas. Outros dados são usados para dano e efeitos especiais.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold text-base mb-2">Testes de Habilidade</h4>
+                                <p><strong>Fórmula:</strong> 1d20 + Modificador do Atributo + Bônus de Proficiência (se aplicável)</p>
+                                <p><strong>Dificuldades:</strong> Fácil (10), Médio (15), Difícil (20), Heroico (25), Lendário (30)</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold text-base mb-2">Modificadores de Atributo</h4>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>1-3: -4</div><div>4-5: -3</div>
+                                    <div>6-7: -2</div><div>8-9: -1</div>
+                                    <div>10-11: 0</div><div>12-13: +1</div>
+                                    <div>14-15: +2</div><div>16-17: +3</div>
+                                    <div>18-19: +4</div><div>20: +5</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-green-800 mb-4">🎭 Interpretação e Roleplay</h3>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-base mb-2">Criando Personalidade</h4>
+                                <p>Cada personagem deve ter traços distintivos, ideais, vínculos e defeitos que guiem suas ações e decisões no mundo.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold text-base mb-2">Interações Sociais</h4>
+                                <ul class="list-disc ml-4 space-y-1">
+                                    <li><strong>Persuasão:</strong> Convencer através de argumentos lógicos</li>
+                                    <li><strong>Intimidação:</strong> Usar medo ou ameaças</li>
+                                    <li><strong>Enganação:</strong> Mentir ou ocultar a verdade</li>
+                                    <li><strong>Intuição:</strong> Perceber mentiras ou intenções ocultas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-lg border-2 border-purple-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-purple-800 mb-4">🏰 Facções e Organizações</h3>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-bold mb-2">🌟 Ordem da Luz Dourada</h4>
+                                <p>Paladinos e clérigos dedicados a combater as trevas e proteger os inocentes.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">🗡️ Guilda dos Aventureiros</h4>
+                                <p>Organização que conecta heróis com missões e contratos lucrativos.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">🔮 Círculo Arcano</h4>
+                                <p>Academia de magos dedicada ao estudo e preservação do conhecimento mágico.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">🗡️ Lâminas Sombrias</h4>
+                                <p>Guilda de assassinos e espiões que opera nas sombras das grandes cidades.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-red-50 p-6 rounded-lg border-2 border-red-200">
+                        <h3 class="fantasy-font text-2xl font-bold text-red-800 mb-4">📋 Tabelas de Referência Rápida</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 text-xs">
+                            <div>
+                                <h4 class="font-bold mb-2">Condições de Status</h4>
+                                <ul class="space-y-1">
+                                    <li><strong>Cego:</strong> -5 em ataques</li>
+                                    <li><strong>Surdo:</strong> Falha automática em testes de audição</li>
+                                    <li><strong>Envenenado:</strong> -2 em todos os testes</li>
+                                    <li><strong>Paralisado:</strong> Não pode agir</li>
+                                    <li><strong>Inconsciente:</strong> 0 PV, testes de morte</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold mb-2">Ações em Combate</h4>
+                                <ul class="space-y-1">
+                                    <li><strong>Atacar:</strong> Teste de ataque</li>
+                                    <li><strong>Conjurar:</strong> Lançar magia</li>
+                                    <li><strong>Esquivar:</strong> +2 CA até próximo turno</li>
+                                    <li><strong>Ajudar:</strong> Aliado ganha vantagem</li>
+                                    <li><strong>Correr:</strong> Movimento dobrado</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold mb-2">Tipos de Dano</h4>
+                                <ul class="space-y-1">
+                                    <li><strong>Físico:</strong> Cortante, Perfurante, Contundente</li>
+                                    <li><strong>Elemental:</strong> Fogo, Gelo, Raio, Ácido</li>
+                                    <li><strong>Energia:</strong> Força, Necrótico, Radiante</li>
+                                    <li><strong>Mental:</strong> Psíquico, Charme, Medo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button onclick="downloadManual()" class="bg-amber-700 text-white py-3 px-8 rounded-lg hover:bg-amber-800 transition-colors font-bold">
+                            📥 Baixar Manual Completo (PDF)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-amber-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="fantasy-font text-2xl font-bold mb-4">⚔️ Reinos de Aethermoor ⚔️</h3>
+            <p class="mb-4">RPG de Mesa Digital - Criado para aventuras épicas e memórias inesquecíveis</p>
+            <p class="text-sm opacity-75">© 2024 - Sistema completo de RPG com todas as ferramentas necessárias para mestres e jogadores</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentCharacter = {
+            name: '',
+            race: '',
+            class: '',
+            level: 1,
+            stats: {
+                strength: 10,
+                agility: 10,
+                intelligence: 10,
+                charisma: 10,
+                resistance: 10,
+                luck: 10
+            },
+            hp: 10,
+            ac: 10,
+            attackMod: 0
+        };
+
+        let initiativeList = [];
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update nav buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => btn.classList.remove('bg-amber-600'));
+            event.target.classList.add('bg-amber-600');
+        }
+
+        // Dice rolling function
+        function rollDice(sides, count = 1, modifier = 0) {
+            let total = 0;
+            let rolls = [];
+            
+            for (let i = 0; i < count; i++) {
+                const roll = Math.floor(Math.random() * sides) + 1;
+                rolls.push(roll);
+                total += roll;
+            }
+            
+            return {
+                total: total + modifier,
+                rolls: rolls,
+                modifier: modifier
+            };
+        }
+
+        // Character creation functions
+        function rollStats() {
+            const stats = ['strength', 'agility', 'intelligence', 'charisma', 'resistance', 'luck'];
+            
+            stats.forEach(stat => {
+                // Roll 4d6, drop lowest
+                let rolls = [];
+                for (let i = 0; i < 4; i++) {
+                    rolls.push(Math.floor(Math.random() * 6) + 1);
+                }
+                rolls.sort((a, b) => b - a);
+                const total = rolls[0] + rolls[1] + rolls[2];
+                
+                currentCharacter.stats[stat] = total;
+                updateStatDisplay(stat, total);
+            });
+            
+            updateCharacterInfo();
+        }
+
+        function updateStatDisplay(stat, value) {
+            const statMap = {
+                strength: 'str',
+                agility: 'agi',
+                intelligence: 'int',
+                charisma: 'cha',
+                resistance: 'res',
+                luck: 'luc'
+            };
+            
+            const shortStat = statMap[stat];
+            document.getElementById(shortStat + 'Value').textContent = value;
+            
+            // Update progress bar
+            const percentage = Math.min((value / 20) * 100, 100);
+            document.getElementById(shortStat + 'Bar').style.width = percentage + '%';
+        }
+
+        function updateRaceBonuses() {
+            const race = document.getElementById('charRace').value;
+            currentCharacter.race = race;
+            
+            // Apply racial bonuses (simplified)
+            const raceBonuses = {
+                'humano': { any: 2 },
+                'elfo': { agility: 3, intelligence: 2 },
+                'anao': { strength: 3, resistance: 2 },
+                'orc': { strength: 4, resistance: 1 },
+                'goblin': { agility: 4, luck: 1 },
+                'meio-elfo': { charisma: 2, agility: 1, intelligence: 1 }
+            };
+            
+            updateCharacterInfo();
+        }
+
+        function updateClassBonuses() {
+            const charClass = document.getElementById('charClass').value;
+            currentCharacter.class = charClass;
+            updateCharacterInfo();
+        }
+
+        function updateCharacterInfo() {
+            const str = currentCharacter.stats.strength;
+            const agi = currentCharacter.stats.agility;
+            const res = currentCharacter.stats.resistance;
+            
+            // Calculate HP based on class
+            const classHP = {
+                'guerreiro': 12,
+                'mago': 6,
+                'cacador': 10,
+                'ladino': 8,
+                'clerigo': 9,
+                'necromante': 7
+            };
+            
+            const baseHP = classHP[currentCharacter.class] || 10;
+            currentCharacter.hp = baseHP + Math.floor((res - 10) / 2);
+            
+            // Calculate AC
+            currentCharacter.ac = 10 + Math.floor((agi - 10) / 2);
+            
+            // Calculate attack modifier
+            currentCharacter.attackMod = Math.floor((str - 10) / 2);
+            
+            // Update display
+            document.getElementById('hpValue').textContent = currentCharacter.hp;
+            document.getElementById('acValue').textContent = currentCharacter.ac;
+            document.getElementById('attackMod').textContent = currentCharacter.attackMod >= 0 ? '+' + currentCharacter.attackMod : currentCharacter.attackMod;
+        }
+
+        function saveCharacter() {
+            const name = document.getElementById('charName').value;
+            const race = document.getElementById('charRace').value;
+            const charClass = document.getElementById('charClass').value;
+            
+            if (!name || !race || !charClass) {
+                alert('Por favor, preencha nome, raça e classe!');
+                return;
+            }
+            
+            currentCharacter.name = name;
+            currentCharacter.race = race;
+            currentCharacter.class = charClass;
+            
+            // Initialize equipment and inventory
+            currentCharacter.equipment = {
+                weapon: null,
+                armor: null,
+                accessory: null,
+                consumables: []
+            };
+            
+            currentCharacter.inventory = [];
+            currentCharacter.experience = 0;
+            currentCharacter.gold = 100; // Starting gold
+            
+            // Get existing party or create new one
+            let party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            
+            // Check if character already exists (update) or add new
+            const existingIndex = party.findIndex(char => char.name === name);
+            if (existingIndex >= 0) {
+                party[existingIndex] = { ...currentCharacter };
+                alert('Personagem atualizado com sucesso!');
+            } else {
+                party.push({ ...currentCharacter });
+                alert('Personagem adicionado ao grupo com sucesso!');
+            }
+            
+            localStorage.setItem('aethermoorParty', JSON.stringify(party));
+            updatePartyDisplay();
+            updateCharacterSelects();
+        }
+
+        function generateCharacterSheet() {
+            const name = document.getElementById('charName').value || 'Sem Nome';
+            const race = document.getElementById('charRace').value || 'Não selecionada';
+            const charClass = document.getElementById('charClass').value || 'Não selecionada';
+            
+            const sheet = `
+=== FICHA DE PERSONAGEM - REINOS DE AETHERMOOR ===
+
+Nome: ${name}
+Raça: ${race}
+Classe: ${charClass}
+Nível: ${currentCharacter.level}
+
+ATRIBUTOS:
+Força: ${currentCharacter.stats.strength} (${Math.floor((currentCharacter.stats.strength - 10) / 2) >= 0 ? '+' : ''}${Math.floor((currentCharacter.stats.strength - 10) / 2)})
+Agilidade: ${currentCharacter.stats.agility} (${Math.floor((currentCharacter.stats.agility - 10) / 2) >= 0 ? '+' : ''}${Math.floor((currentCharacter.stats.agility - 10) / 2)})
+Inteligência: ${currentCharacter.stats.intelligence} (${Math.floor((currentCharacter.stats.intelligence - 10) / 2) >= 0 ? '+' : ''}${Math.floor((currentCharacter.stats.intelligence - 10) / 2)})
+Carisma: ${currentCharacter.stats.charisma} (${Math.floor((currentCharacter.stats.charisma - 10) / 2) >= 0 ? '+' : ''}${Math.floor((currentCharacter.stats.charisma - 10) / 2)})
+Resistência: ${currentCharacter.stats.resistance} (${Math.floor((currentCharacter.stats.resistance - 10) / 2) >= 0 ? '+' : ''}${Math.floor((currentCharacter.stats.resistance - 10) / 2)})
+Sorte: ${currentCharacter.stats.luck} (${Math.floor((currentCharacter.stats.luck - 10) / 2) >= 0 ? '+' : ''}${Math.floor((currentCharacter.stats.luck - 10) / 2)})
+
+COMBATE:
+Pontos de Vida: ${currentCharacter.hp}
+Classe de Armadura: ${currentCharacter.ac}
+Modificador de Ataque: ${currentCharacter.attackMod >= 0 ? '+' : ''}${currentCharacter.attackMod}
+
+=== FIM DA FICHA ===
+            `;
+            
+            // Create and download file
+            const blob = new Blob([sheet], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${name}_Ficha_Aethermoor.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Combat functions
+        function rollCombat() {
+            const rollType = document.getElementById('rollType').value;
+            const modifier = parseInt(document.getElementById('rollModifier').value) || 0;
+            
+            let result;
+            let description = '';
+            
+            switch (rollType) {
+                case 'attack':
+                    result = rollDice(20, 1, modifier);
+                    description = `Rolagem de Ataque: ${result.rolls[0]} + ${modifier} = ${result.total}`;
+                    if (result.rolls[0] === 20) description += ' - CRÍTICO! 🎯';
+                    if (result.rolls[0] === 1) description += ' - FALHA CRÍTICA! 💥';
+                    break;
+                    
+                case 'damage':
+                    result = rollDice(8, 1, modifier); // Default d8 damage
+                    description = `Dano: ${result.rolls[0]} + ${modifier} = ${result.total}`;
+                    break;
+                    
+                case 'initiative':
+                    result = rollDice(20, 1, modifier);
+                    description = `Iniciativa: ${result.rolls[0]} + ${modifier} = ${result.total}`;
+                    break;
+                    
+                case 'save':
+                    result = rollDice(20, 1, modifier);
+                    description = `Teste de Resistência: ${result.rolls[0]} + ${modifier} = ${result.total}`;
+                    break;
+            }
+            
+            document.getElementById('combatResult').innerHTML = `
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-red-800 mb-2">${result.total}</div>
+                    <div class="text-sm">${description}</div>
+                </div>
+            `;
+        }
+
+        function addToInitiative() {
+            const name = document.getElementById('initiativeChar').value;
+            const initiative = parseInt(document.getElementById('initiativeRoll').value);
+            
+            if (!name || isNaN(initiative)) {
+                alert('Preencha nome e iniciativa!');
+                return;
+            }
+            
+            initiativeList.push({ name, initiative });
+            initiativeList.sort((a, b) => b.initiative - a.initiative);
+            
+            updateInitiativeDisplay();
+            
+            // Clear inputs
+            document.getElementById('initiativeChar').value = '';
+            document.getElementById('initiativeRoll').value = '';
+        }
+
+        function updateInitiativeDisplay() {
+            const container = document.getElementById('initiativeOrder');
+            container.innerHTML = initiativeList.map((char, index) => 
+                `<div class="flex justify-between items-center p-2 bg-white rounded border ${index === 0 ? 'border-blue-500 bg-blue-50' : ''}">
+                    <span class="font-bold">${char.name}</span>
+                    <span class="text-blue-600 font-bold">${char.initiative}</span>
+                </div>`
+            ).join('');
+        }
+
+        // Magic functions
+        function updateSpells() {
+            const school = document.getElementById('magicSchool').value;
+            const spellSelect = document.getElementById('spellSelect');
+            
+            const spells = {
+                'evocacao': ['Míssil Mágico', 'Bola de Fogo', 'Raio', 'Cone de Frio'],
+                'abjuracao': ['Escudo Mágico', 'Proteção contra Mal', 'Dissipar Magia', 'Banimento'],
+                'conjuracao': ['Invocar Familiar', 'Portal Dimensional', 'Invocar Elemental', 'Teleporte'],
+                'encantamento': ['Charme', 'Sugestão', 'Dominar Pessoa', 'Confusão'],
+                'ilusao': ['Ilusão Menor', 'Invisibilidade', 'Imagem Espelhada', 'Ilusão Maior'],
+                'necromancia': ['Drenar Vida', 'Animar Mortos', 'Círculo da Morte', 'Ressurreição'],
+                'transmutacao': ['Alterar Forma', 'Voo', 'Haste', 'Polimorfismo'],
+                'adivinhacao': ['Detectar Magia', 'Clarividência', 'Localizar Objeto', 'Visão Verdadeira']
+            };
+            
+            spellSelect.innerHTML = '<option value="">Selecione uma magia</option>';
+            
+            if (spells[school]) {
+                spells[school].forEach(spell => {
+                    const option = document.createElement('option');
+                    option.value = spell.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = spell;
+                    spellSelect.appendChild(option);
+                });
+            }
+        }
+
+        function castSpell() {
+            const school = document.getElementById('magicSchool').value;
+            const spell = document.getElementById('spellSelect').value;
+            const level = document.getElementById('spellLevel').value;
+            
+            if (!school || !spell) {
+                alert('Selecione escola e magia!');
+                return;
+            }
+            
+            // Roll for spell casting
+            const castingRoll = rollDice(20, 1, 5); // Assuming +5 intelligence modifier
+            const spellDC = 10 + parseInt(level) * 2;
+            
+            let result = '';
+            let success = castingRoll.total >= spellDC;
+            
+            if (castingRoll.rolls[0] === 1) {
+                result = `<div class="text-red-600 font-bold">FALHA CRÍTICA! Surto mágico!</div>`;
+                rollMagicSurge();
+            } else if (castingRoll.rolls[0] === 20) {
+                result = `<div class="text-green-600 font-bold">SUCESSO CRÍTICO! Efeito maximizado!</div>`;
+            } else if (success) {
+                result = `<div class="text-green-600 font-bold">Magia conjurada com sucesso!</div>`;
+            } else {
+                result = `<div class="text-red-600">Falha na conjuração. (${castingRoll.total} vs CD ${spellDC})</div>`;
+            }
+            
+            result += `<div class="mt-2 text-sm">Rolagem: ${castingRoll.rolls[0]} + 5 = ${castingRoll.total}</div>`;
+            
+            document.getElementById('spellResult').innerHTML = result;
+        }
+
+        function rollMagicSurge() {
+            const surges = [
+                'Você brilha com luz dourada por 1 minuto',
+                'Todos num raio de 3m devem fazer teste de resistência ou ficam cegos por 1 rodada',
+                'Você se teleporta 3m em direção aleatória',
+                'Sua pele fica azul por 24 horas',
+                'Você conjura Míssil Mágico em alvo aleatório',
+                'Flores brotam do chão num raio de 3m',
+                'Você fica mudo por 10 minutos',
+                'Uma chuva de pétalas cai num raio de 6m',
+                'Você cresce 30cm por 1 hora',
+                'Todos num raio de 9m recuperam 1d4 PV'
+            ];
+            
+            const surge = surges[Math.floor(Math.random() * surges.length)];
+            document.getElementById('magicSurgeResult').textContent = surge;
+        }
+
+        // Campaign generation functions
+        function generateAdventure() {
+            const type = document.getElementById('adventureType').value;
+            const level = document.getElementById('partyLevel').value;
+            
+            const adventures = {
+                'dungeon': [
+                    'As Catacumbas Perdidas de Valdris - Uma antiga necrópole real foi descoberta sob a capital. Mortos-vivos antigos guardam tesouros inimagináveis.',
+                    'A Torre do Mago Louco - Um mago recluso desapareceu, deixando sua torre cheia de experimentos mágicos perigosos e criaturas aberrantes.',
+                    'As Minas Amaldiçoadas - Mineradores anões desapareceram nas profundezas. Algo antigo e maligno foi despertado nas trevas.'
+                ],
+                'political': [
+                    'A Conspiração Real - Nobres tramam contra o rei. Os heróis devem descobrir os traidores antes da coroação.',
+                    'Guerra de Sucessão - Dois herdeiros disputam o trono. Cada facção oferece recompensas pelos serviços dos aventureiros.',
+                    'O Embaixador Desaparecido - Um diplomata élfico sumiu antes de negociações cruciais. Sua ausência pode causar uma guerra.'
+                ],
+                'war': [
+                    'A Invasão Orc - Hordas de orcs marcham contra Valdris. Os heróis devem liderar a defesa de uma cidade fronteiriça.',
+                    'A Última Fortaleza - O Império Sombrio cerca a última cidade livre. Os aventureiros são a única esperança de resistência.',
+                    'Aliança Improvável - Elfos e anões devem se unir contra uma ameaça comum. Os heróis são os mediadores desta aliança.'
+                ]
+            };
+            
+            const selectedAdventures = adventures[type] || adventures['dungeon'];
+            const adventure = selectedAdventures[Math.floor(Math.random() * selectedAdventures.length)];
+            
+            const hooks = [
+                'Um misterioso estranho os aborda na taverna...',
+                'Uma carta urgente chega durante a madrugada...',
+                'Gritos de socorro ecoam pela cidade...',
+                'Um antigo mapa é descoberto entre pertences herdados...',
+                'Sonhos proféticos atormentam os heróis...'
+            ];
+            
+            const hook = hooks[Math.floor(Math.random() * hooks.length)];
+            
+            const rewards = {
+                '1-3': '100-500 moedas de ouro, itens mágicos menores',
+                '4-6': '500-2000 moedas de ouro, armas mágicas +1',
+                '7-10': '2000-10000 moedas de ouro, armaduras mágicas',
+                '11-15': '10000+ moedas de ouro, itens mágicos raros',
+                '16-20': 'Tesouros lendários, títulos de nobreza, terras'
+            };
+            
+            document.getElementById('adventureResult').innerHTML = `
+                <div class="space-y-4">
+                    <h4 class="font-bold text-lg text-green-800">🎲 Aventura Gerada</h4>
+                    <div><strong>Título:</strong> ${adventure}</div>
+                    <div><strong>Gancho Inicial:</strong> ${hook}</div>
+                    <div><strong>Nível Recomendado:</strong> ${level}</div>
+                    <div><strong>Recompensas Esperadas:</strong> ${rewards[level]}</div>
+                    <div class="mt-4 p-3 bg-green-100 rounded">
+                        <strong>Dica para o Mestre:</strong> Adapte a dificuldade conforme necessário e permita que as escolhas dos jogadores influenciem o desenrolar da história.
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateNPC() {
+            const names = ['Aldric', 'Brenna', 'Caelum', 'Dara', 'Ewan', 'Fiona', 'Gareth', 'Hilda', 'Ivan', 'Jora'];
+            const races = ['Humano', 'Elfo', 'Anão', 'Meio-elfo', 'Halfling'];
+            const occupations = ['Comerciante', 'Ferreiro', 'Taverna', 'Guarda', 'Escriba', 'Curandeiro', 'Bardo', 'Soldado'];
+            const personalities = ['Amigável', 'Desconfiado', 'Ganancioso', 'Honesto', 'Misterioso', 'Corajoso', 'Covarde', 'Sábio'];
+            const secrets = [
+                'Esconde uma dívida de jogo',
+                'É membro de uma sociedade secreta',
+                'Tem informações sobre um tesouro perdido',
+                'É parente de alguém importante',
+                'Possui um item mágico roubado',
+                'Conhece a localização de uma masmorra'
+            ];
+            
+            const name = names[Math.floor(Math.random() * names.length)];
+            const race = races[Math.floor(Math.random() * races.length)];
+            const occupation = occupations[Math.floor(Math.random() * occupations.length)];
+            const personality = personalities[Math.floor(Math.random() * personalities.length)];
+            const secret = secrets[Math.floor(Math.random() * secrets.length)];
+            
+            document.getElementById('npcResult').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="font-bold text-lg text-purple-800">👤 ${name}</h4>
+                    <div><strong>Raça:</strong> ${race}</div>
+                    <div><strong>Ocupação:</strong> ${occupation}</div>
+                    <div><strong>Personalidade:</strong> ${personality}</div>
+                    <div><strong>Segredo:</strong> ${secret}</div>
+                    <div class="mt-3 p-2 bg-purple-100 rounded text-sm">
+                        <strong>Dica de Interpretação:</strong> Use a personalidade como guia para as reações e diálogos deste NPC.
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateEncounter() {
+            const difficulty = document.getElementById('encounterDifficulty').value;
+            const environment = document.getElementById('encounterEnvironment').value;
+            
+            const monsters = {
+                forest: ['Lobos Gigantes', 'Urso Pardo', 'Dríades', 'Goblins Selvagens', 'Aranhas Gigantes'],
+                dungeon: ['Esqueletos', 'Zumbis', 'Gelatina Cinzenta', 'Kobolds', 'Minotauro'],
+                city: ['Ladrões', 'Guardas Corruptos', 'Cultistas', 'Assassinos', 'Demônio Menor'],
+                mountain: ['Gigantes de Pedra', 'Grifos', 'Orcs das Montanhas', 'Dragão Jovem', 'Elementais da Terra'],
+                swamp: ['Crocodilos Gigantes', 'Trolls do Pântano', 'Mortos-vivos', 'Plantas Carnívoras', 'Bruxa do Pântano'],
+                desert: ['Escorpiões Gigantes', 'Múmias', 'Elementais de Areia', 'Nômades Hostis', 'Esfinge']
+            };
+            
+            const quantities = {
+                easy: '1-2',
+                medium: '2-4',
+                hard: '3-6',
+                deadly: '4-8'
+            };
+            
+            const environmentMonsters = monsters[environment] || monsters['forest'];
+            const monster = environmentMonsters[Math.floor(Math.random() * environmentMonsters.length)];
+            const quantity = quantities[difficulty];
+            
+            const tactics = [
+                'Atacam em formação organizada',
+                'Usam o ambiente a seu favor',
+                'Tentam emboscar os aventureiros',
+                'Focam no membro mais fraco do grupo',
+                'Recuam quando feridos gravemente'
+            ];
+            
+            const tactic = tactics[Math.floor(Math.random() * tactics.length)];
+            
+            document.getElementById('encounterResult').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="font-bold text-lg text-red-800">⚔️ Encontro Gerado</h4>
+                    <div><strong>Inimigos:</strong> ${quantity} ${monster}</div>
+                    <div><strong>Ambiente:</strong> ${environment}</div>
+                    <div><strong>Dificuldade:</strong> ${difficulty}</div>
+                    <div><strong>Tática:</strong> ${tactic}</div>
+                </div>
+            `;
+        }
+
+        function generateTreasure() {
+            const type = document.getElementById('treasureType').value;
+            
+            const treasures = {
+                individual: [
+                    '2d6 moedas de ouro, 1d4 moedas de prata',
+                    '1d10 moedas de ouro, uma gema pequena (50 mo)',
+                    '3d6 moedas de ouro, poção de cura',
+                    '1d6 moedas de ouro, pergaminho de magia nível 1'
+                ],
+                hoard: [
+                    '1000 moedas de ouro, 500 de prata, 3 gemas (100 mo cada)',
+                    '2000 moedas de ouro, armadura mágica +1, espada mágica +1',
+                    '5000 moedas de ouro, anel de proteção, cajado de poder',
+                    '10000 moedas de ouro, coroa real, orbe de controle elemental'
+                ],
+                magic: [
+                    'Poção de Cura Superior (4d4+4 PV)',
+                    'Anel de Proteção (+1 CA e resistências)',
+                    'Capa Élfica (vantagem em furtividade)',
+                    'Botas de Velocidade (dobra movimento por 10 min/dia)'
+                ],
+                artifact: [
+                    'Excalibur - Espada Lendária dos Reis (+3, 2d8+3 dano, brilha com luz solar)',
+                    'Orbe de Aethermoor - Controla o clima em 1 km de raio',
+                    'Coroa da Sabedoria - +5 Inteligência, conjura qualquer magia 1x/dia',
+                    'Armadura do Dragão - Imunidade a fogo, pode voar 1 hora/dia'
+                ]
+            };
+            
+            const selectedTreasures = treasures[type];
+            const treasure = selectedTreasures[Math.floor(Math.random() * selectedTreasures.length)];
+            
+            document.getElementById('treasureResult').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="font-bold text-lg text-yellow-800">💰 Tesouro Encontrado</h4>
+                    <div class="p-3 bg-yellow-100 rounded">${treasure}</div>
+                </div>
+            `;
+        }
+
+        function generateRandomEvent() {
+            const events = [
+                'Uma tempestade súbita força o grupo a procurar abrigo',
+                'Mercadores oferecem negócios interessantes',
+                'Pegadas estranhas são encontradas no caminho',
+                'Um animal ferido bloqueia a passagem',
+                'Ruínas antigas são descobertas fora da estrada',
+                'Um viajante solitário pede ajuda',
+                'Sinais de bandidos na área',
+                'Uma fonte mágica é encontrada',
+                'Pássaros migratórios trazem presságios',
+                'Um festival local está acontecendo na próxima cidade'
+            ];
+            
+            const event = events[Math.floor(Math.random() * events.length)];
+            
+            document.getElementById('eventResult').innerHTML = `
+                <div class="p-3 bg-blue-100 rounded">
+                    <strong>🎲 Evento Aleatório:</strong><br>
+                    ${event}
+                </div>
+            `;
+        }
+
+        function downloadManual() {
+            const manual = `
+REINOS DE AETHERMOOR - MANUAL COMPLETO
+=====================================
+
+ÍNDICE
+------
+1. O Mundo de Aethermoor
+2. Raças Jogáveis
+3. Classes de Personagem
+4. Sistema de Combate
+5. Magia e Conjuração
+6. Equipamentos e Itens
+7. Aventuras e Campanhas
+8. Tabelas de Referência
+
+1. O MUNDO DE AETHERMOOR
+========================
+
+Aethermoor é um mundo de fantasia medieval onde magia e tecnologia coexistem em equilíbrio delicado. Quatro grandes reinos dominam o continente principal:
+
+REINO DE VALDRIS
+- Capital: Pedra Dourada
+- Governo: Monarquia Feudal
+- População: Principalmente humanos
+- Características: Rico em ouro e ferro, famoso pelos Cavaleiros Dourados
+
+REINO ÉLFICO DE SILVANDOR
+- Capital: Lua Prateada
+- Governo: Conselho dos Anciãos
+- População: Elfos e meio-elfos
+- Características: Mestres da magia arcana, vivem em harmonia com a natureza
+
+CLÃS ANÕES DE PEDRA FÉRREA
+- Capital: Forja Eterna
+- Governo: Confederação de Clãs
+- População: Anões
+- Características: Mestres ferreiros, criam as melhores armas do continente
+
+IMPÉRIO SOMBRIO DE MORGHUL
+- Capital: Torre Negra
+- Governo: Império Teocrático
+- População: Orcs, goblins, humanos corrompidos
+- Características: Império maligno que busca dominar todo Aethermoor
+
+2. RAÇAS JOGÁVEIS
+=================
+
+HUMANOS
+- Bônus: +2 em qualquer atributo
+- Habilidade Especial: Adaptabilidade
+- Expectativa de vida: 80-100 anos
+
+ELFOS
+- Bônus: +3 Agilidade, +2 Inteligência
+- Habilidades Especiais: Visão Noturna, Resistência à Magia
+- Expectativa de vida: 800-1000 anos
+
+ANÕES
+- Bônus: +3 Força, +2 Resistência
+- Habilidades Especiais: Resistência a Venenos, Perícia em Forjaria
+- Expectativa de vida: 300-400 anos
+
+ORCS
+- Bônus: +4 Força, +1 Resistência
+- Habilidades Especiais: Fúria Berserker, Intimidação Natural
+- Expectativa de vida: 60-80 anos
+
+GOBLINS
+- Bônus: +4 Agilidade, +1 Sorte
+- Habilidades Especiais: Furtividade Aprimorada, Desarmar Armadilhas
+- Expectativa de vida: 40-60 anos
+
+MEIO-ELFOS
+- Bônus: +2 Carisma, +1 Agilidade, +1 Inteligência
+- Habilidades Especiais: Diplomacia, Visão Noturna Parcial
+- Expectativa de vida: 150-200 anos
+
+3. CLASSES DE PERSONAGEM
+========================
+
+GUERREIRO
+- Atributo Principal: Força
+- Vida Base: 12 + Resistência
+- Habilidades: Ataque Duplo, Bloqueio Aprimorado, Intimidar
+
+MAGO
+- Atributo Principal: Inteligência
+- Vida Base: 6 + Resistência
+- Habilidades: Conjuração Arcana, Identificar Magia, Escudo Arcano
+
+CAÇADOR
+- Atributo Principal: Agilidade
+- Vida Base: 10 + Resistência
+- Habilidades: Tiro Certeiro, Rastreamento, Sobrevivência
+
+LADINO
+- Atributo Principal: Agilidade
+- Vida Base: 8 + Resistência
+- Habilidades: Ataque Furtivo, Desarmar Armadilhas, Persuasão
+
+CLÉRIGO
+- Atributo Principal: Carisma
+- Vida Base: 9 + Resistência
+- Habilidades: Cura Divina, Banir Mortos-vivos, Bênção
+
+NECROMANTE
+- Atributo Principal: Inteligência
+- Vida Base: 7 + Resistência
+- Habilidades: Animar Mortos, Drenar Vida, Aura de Medo
+
+4. SISTEMA DE COMBATE
+=====================
+
+INICIATIVA
+- Role 1d20 + modificador de Agilidade
+- Ordem decrescente determina turnos
+
+AÇÕES POR TURNO
+- 1 Ação principal (atacar, conjurar, etc.)
+- 1 Movimento (até velocidade do personagem)
+- 1 Ação bônus (se disponível)
+
+ATAQUES
+- Role 1d20 + modificador de ataque
+- Compare com Classe de Armadura do alvo
+- Se acertar, role dano da arma + modificadores
+
+CRÍTICOS E FALHAS
+- Natural 20: Crítico (dano dobrado)
+- Natural 1: Falha crítica (consequência negativa)
+
+5. MAGIA E CONJURAÇÃO
+=====================
+
+ESCOLAS DE MAGIA
+- Evocação: Magias de dano direto
+- Abjuração: Magias de proteção
+- Conjuração: Invocação de criaturas/objetos
+- Encantamento: Controle mental
+- Ilusão: Engano e disfarce
+- Necromancia: Manipulação da morte
+- Transmutação: Alteração de propriedades
+- Adivinhação: Obtenção de conhecimento
+
+CONJURAÇÃO
+- Teste: 1d20 + Inteligência vs CD da magia
+- Custo: Nível da magia × 2 pontos de mana
+- Pontos de Mana: Inteligência × Nível do personagem
+
+6. EQUIPAMENTOS E ITENS
+=======================
+
+ARMAS CORPO A CORPO
+- Espada Longa: 1d8 + Força
+- Machado de Guerra: 1d10 + Força
+- Adaga: 1d4 + Agilidade
+- Martelo de Guerra: 1d8 + Força
+
+ARMAS À DISTÂNCIA
+- Arco Longo: 1d8 + Agilidade (alcance 150m)
+- Besta: 1d10 + Agilidade (alcance 120m)
+- Arco Curto: 1d6 + Agilidade (alcance 80m)
+
+ARMADURAS
+- Sem Armadura: CA 10 + Agilidade
+- Couro: CA 11 + Agilidade
+- Cota de Malha: CA 13 + Agilidade (máx 2)
+- Placas: CA 18
+- Escudo: +2 CA
+
+7. AVENTURAS E CAMPANHAS
+========================
+
+TIPOS DE AVENTURA
+- Exploração de Masmorras
+- Intriga Política
+- Campanhas de Guerra
+- Mistérios e Investigação
+- Sobrevivência
+- Aventuras Épicas
+
+ESTRUTURA DE SESSÃO
+1. Preparação (15 min)
+2. Roleplay e exploração (60 min)
+3. Combate ou desafio principal (45 min)
+4. Resolução e recompensas (15 min)
+
+8. TABELAS DE REFERÊNCIA
+========================
+
+MODIFICADORES DE ATRIBUTO
+1-3: -4    4-5: -3    6-7: -2    8-9: -1
+10-11: 0   12-13: +1  14-15: +2  16-17: +3
+18-19: +4  20: +5
+
+DIFICULDADES DE TESTE
+Fácil: 10    Médio: 15    Difícil: 20
+Heroico: 25  Lendário: 30
+
+CONDIÇÕES DE STATUS
+- Cego: -5 em ataques
+- Surdo: Falha automática em testes de audição
+- Envenenado: -2 em todos os testes
+- Paralisado: Não pode agir
+- Inconsciente: 0 PV, testes de morte
+
+=====================================
+FIM DO MANUAL - REINOS DE AETHERMOOR
+=====================================
+            `;
+            
+            const blob = new Blob([manual], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Manual_Reinos_de_Aethermoor.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Party management functions
+        let partyData = {
+            members: [],
+            campaignName: '',
+            maxPlayers: 4
+        };
+
+        let equipmentDatabase = {
+            weapons: [
+                { name: 'Espada de Ferro', damage: '1d8+2', bonus: { strength: 1 }, rarity: 'comum', price: 50 },
+                { name: 'Espada Élfica +1', damage: '1d8+3', bonus: { strength: 2, agility: 1 }, rarity: 'raro', price: 200 },
+                { name: 'Machado Anão', damage: '1d10+3', bonus: { strength: 3 }, rarity: 'raro', price: 180 },
+                { name: 'Arco Longo Élfico', damage: '1d8+2', bonus: { agility: 2 }, rarity: 'comum', price: 75 },
+                { name: 'Lâmina Dracônica', damage: '2d8+5', bonus: { strength: 4, resistance: 2 }, rarity: 'lendário', price: 1000 }
+            ],
+            armor: [
+                { name: 'Armadura de Couro', ac: 2, bonus: { agility: 1 }, rarity: 'comum', price: 30 },
+                { name: 'Cota de Malha', ac: 4, bonus: { resistance: 1 }, rarity: 'comum', price: 100 },
+                { name: 'Armadura de Placas', ac: 6, bonus: { resistance: 2 }, rarity: 'raro', price: 300 },
+                { name: 'Armadura Élfica', ac: 3, bonus: { agility: 2, intelligence: 1 }, rarity: 'raro', price: 250 },
+                { name: 'Armadura do Dragão', ac: 8, bonus: { resistance: 4, strength: 2 }, rarity: 'lendário', price: 2000 }
+            ],
+            accessories: [
+                { name: 'Anel de Força', bonus: { strength: 2 }, rarity: 'raro', price: 150 },
+                { name: 'Amuleto de Sabedoria', bonus: { intelligence: 3 }, rarity: 'raro', price: 200 },
+                { name: 'Botas de Velocidade', bonus: { agility: 3 }, rarity: 'raro', price: 180 },
+                { name: 'Colar de Carisma', bonus: { charisma: 2 }, rarity: 'comum', price: 100 },
+                { name: 'Anel da Sorte', bonus: { luck: 4 }, rarity: 'lendário', price: 500 }
+            ],
+            consumables: [
+                { name: 'Poção de Cura', effect: 'Restaura 2d4+2 PV', rarity: 'comum', price: 25 },
+                { name: 'Poção de Força', effect: '+3 Força por 1 hora', rarity: 'comum', price: 40 },
+                { name: 'Elixir de Mana', effect: 'Restaura 20 pontos de mana', rarity: 'raro', price: 80 },
+                { name: 'Poção de Invisibilidade', effect: 'Invisibilidade por 10 minutos', rarity: 'raro', price: 120 },
+                { name: 'Elixir da Vida', effect: 'Restaura completamente PV e remove debuffs', rarity: 'lendário', price: 300 }
+            ]
+        };
+
+        function initializeParty() {
+            const playerCount = parseInt(document.getElementById('playerCount').value);
+            const campaignName = document.getElementById('campaignName').value || 'Nova Campanha';
+            
+            partyData.maxPlayers = playerCount;
+            partyData.campaignName = campaignName;
+            
+            localStorage.setItem('aethermoorPartyConfig', JSON.stringify(partyData));
+            
+            updatePartyDisplay();
+            alert(`Grupo inicializado para ${playerCount} jogadores!`);
+        }
+
+        function updatePartyDisplay() {
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const config = JSON.parse(localStorage.getItem('aethermoorPartyConfig')) || partyData;
+            
+            // Update party stats
+            const statsContainer = document.getElementById('partyStats');
+            if (party.length > 0) {
+                const avgLevel = Math.round(party.reduce((sum, char) => sum + char.level, 0) / party.length);
+                const totalGold = party.reduce((sum, char) => sum + (char.gold || 0), 0);
+                
+                statsContainer.innerHTML = `
+                    <div><strong>Campanha:</strong> ${config.campaignName}</div>
+                    <div><strong>Jogadores:</strong> ${party.length}/${config.maxPlayers}</div>
+                    <div><strong>Nível Médio:</strong> ${avgLevel}</div>
+                    <div><strong>Ouro Total:</strong> ${totalGold} moedas</div>
+                `;
+            } else {
+                statsContainer.innerHTML = '<div class="text-center text-gray-500">Nenhum personagem criado ainda</div>';
+            }
+            
+            // Update party members display
+            const membersContainer = document.getElementById('partyMembers');
+            if (party.length > 0) {
+                membersContainer.innerHTML = party.map((char, index) => `
+                    <div class="kingdom-card p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="fantasy-font text-xl font-bold text-amber-800">${char.name}</h3>
+                                <p class="text-sm text-gray-600">${char.race} ${char.class} - Nível ${char.level}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm"><strong>PV:</strong> ${char.hp}</div>
+                                <div class="text-sm"><strong>CA:</strong> ${char.ac}</div>
+                                <div class="text-sm"><strong>Ouro:</strong> ${char.gold || 0}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-2 text-xs mb-4">
+                            <div><strong>FOR:</strong> ${char.stats.strength}</div>
+                            <div><strong>AGI:</strong> ${char.stats.agility}</div>
+                            <div><strong>INT:</strong> ${char.stats.intelligence}</div>
+                            <div><strong>CAR:</strong> ${char.stats.charisma}</div>
+                            <div><strong>RES:</strong> ${char.stats.resistance}</div>
+                            <div><strong>SOR:</strong> ${char.stats.luck}</div>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button onclick="levelUpCharacter(${index})" class="flex-1 bg-green-600 text-white py-1 px-3 rounded text-sm hover:bg-green-700">
+                                📈 Subir Nível
+                            </button>
+                            <button onclick="addGoldToCharacter(${index})" class="flex-1 bg-yellow-600 text-white py-1 px-3 rounded text-sm hover:bg-yellow-700">
+                                💰 Adicionar Ouro
+                            </button>
+                            <button onclick="removeCharacter(${index})" class="bg-red-600 text-white py-1 px-3 rounded text-sm hover:bg-red-700">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                membersContainer.innerHTML = '<div class="text-center text-gray-500 p-8">Nenhum personagem no grupo. Crie personagens na aba "Personagem".</div>';
+            }
+        }
+
+        function levelUpCharacter(index) {
+            let party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            if (party[index]) {
+                party[index].level += 1;
+                party[index].hp += rollDice(8, 1, Math.floor((party[index].stats.resistance - 10) / 2)).total;
+                
+                // Random stat increase
+                const stats = ['strength', 'agility', 'intelligence', 'charisma', 'resistance', 'luck'];
+                const randomStat = stats[Math.floor(Math.random() * stats.length)];
+                party[index].stats[randomStat] += 1;
+                
+                localStorage.setItem('aethermoorParty', JSON.stringify(party));
+                updatePartyDisplay();
+                alert(`${party[index].name} subiu para o nível ${party[index].level}! ${randomStat} aumentou em 1!`);
+            }
+        }
+
+        function addGoldToCharacter(index) {
+            const amount = prompt('Quanto ouro adicionar?');
+            if (amount && !isNaN(amount)) {
+                let party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+                if (party[index]) {
+                    party[index].gold = (party[index].gold || 0) + parseInt(amount);
+                    localStorage.setItem('aethermoorParty', JSON.stringify(party));
+                    updatePartyDisplay();
+                    alert(`${amount} moedas de ouro adicionadas a ${party[index].name}!`);
+                }
+            }
+        }
+
+        function removeCharacter(index) {
+            if (confirm('Tem certeza que deseja remover este personagem?')) {
+                let party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+                party.splice(index, 1);
+                localStorage.setItem('aethermoorParty', JSON.stringify(party));
+                updatePartyDisplay();
+                updateCharacterSelects();
+            }
+        }
+
+        function updateCharacterSelects() {
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const select = document.getElementById('equipCharSelect');
+            
+            select.innerHTML = '<option value="">Selecione um personagem</option>';
+            party.forEach((char, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${char.name} (${char.race} ${char.class})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Equipment functions
+        function loadCharacterEquipment() {
+            const charIndex = document.getElementById('equipCharSelect').value;
+            if (charIndex === '') return;
+            
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const character = party[charIndex];
+            
+            if (!character) return;
+            
+            // Display character info
+            document.getElementById('selectedCharInfo').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="font-bold">${character.name}</h4>
+                    <div class="text-sm">
+                        <p><strong>Classe:</strong> ${character.class} | <strong>Nível:</strong> ${character.level}</p>
+                        <p><strong>PV:</strong> ${character.hp} | <strong>CA:</strong> ${character.ac}</p>
+                        <p><strong>Ouro:</strong> ${character.gold || 0} moedas</p>
+                    </div>
+                </div>
+            `;
+            
+            // Display inventory
+            updateCharacterInventory(charIndex);
+            updateEquipmentBonuses(charIndex);
+        }
+
+        function updateCharacterInventory(charIndex) {
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const character = party[charIndex];
+            
+            if (!character || !character.inventory) {
+                document.getElementById('characterInventory').innerHTML = '<div class="text-center text-gray-500">Inventário vazio</div>';
+                return;
+            }
+            
+            const inventoryHTML = character.inventory.map((item, itemIndex) => `
+                <div class="flex justify-between items-center p-2 bg-white rounded border">
+                    <div>
+                        <div class="font-bold text-sm">${item.name}</div>
+                        <div class="text-xs text-gray-600">${item.rarity}</div>
+                    </div>
+                    <div class="flex gap-1">
+                        <button onclick="equipItem(${charIndex}, ${itemIndex})" class="bg-green-500 text-white px-2 py-1 rounded text-xs hover:bg-green-600">
+                            Equipar
+                        </button>
+                        <button onclick="sellItem(${charIndex}, ${itemIndex})" class="bg-red-500 text-white px-2 py-1 rounded text-xs hover:bg-red-600">
+                            Vender
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('characterInventory').innerHTML = inventoryHTML || '<div class="text-center text-gray-500">Inventário vazio</div>';
+        }
+
+        function updateEquipmentList() {
+            const category = document.getElementById('equipCategory').value;
+            const items = equipmentDatabase[category] || [];
+            
+            const listHTML = items.map((item, index) => `
+                <div class="flex justify-between items-center p-2 bg-white rounded border">
+                    <div>
+                        <div class="font-bold text-sm">${item.name}</div>
+                        <div class="text-xs text-gray-600">${item.rarity} - ${item.price} ouro</div>
+                    </div>
+                    <button onclick="buyItem('${category}', ${index})" class="bg-blue-500 text-white px-2 py-1 rounded text-xs hover:bg-blue-600">
+                        Comprar
+                    </button>
+                </div>
+            `).join('');
+            
+            document.getElementById('equipmentList').innerHTML = listHTML;
+        }
+
+        function buyItem(category, itemIndex) {
+            const charIndex = document.getElementById('equipCharSelect').value;
+            if (charIndex === '') {
+                alert('Selecione um personagem primeiro!');
+                return;
+            }
+            
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const character = party[charIndex];
+            const item = equipmentDatabase[category][itemIndex];
+            
+            if (character.gold < item.price) {
+                alert('Ouro insuficiente!');
+                return;
+            }
+            
+            character.gold -= item.price;
+            character.inventory = character.inventory || [];
+            character.inventory.push({ ...item, category });
+            
+            party[charIndex] = character;
+            localStorage.setItem('aethermoorParty', JSON.stringify(party));
+            
+            updateCharacterInventory(charIndex);
+            loadCharacterEquipment();
+            alert(`${item.name} comprado por ${item.price} ouro!`);
+        }
+
+        function addRandomItem() {
+            const charIndex = document.getElementById('equipCharSelect').value;
+            if (charIndex === '') {
+                alert('Selecione um personagem primeiro!');
+                return;
+            }
+            
+            const categories = Object.keys(equipmentDatabase);
+            const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+            const items = equipmentDatabase[randomCategory];
+            const randomItem = items[Math.floor(Math.random() * items.length)];
+            
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const character = party[charIndex];
+            
+            character.inventory = character.inventory || [];
+            character.inventory.push({ ...randomItem, category: randomCategory });
+            
+            party[charIndex] = character;
+            localStorage.setItem('aethermoorParty', JSON.stringify(party));
+            
+            updateCharacterInventory(charIndex);
+            alert(`${character.name} encontrou: ${randomItem.name}!`);
+        }
+
+        function equipItem(charIndex, itemIndex) {
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const character = party[charIndex];
+            const item = character.inventory[itemIndex];
+            
+            // Unequip current item of same category if exists
+            if (character.equipment[item.category]) {
+                character.inventory.push(character.equipment[item.category]);
+            }
+            
+            // Equip new item
+            character.equipment[item.category] = item;
+            character.inventory.splice(itemIndex, 1);
+            
+            // Apply bonuses
+            if (item.bonus) {
+                Object.keys(item.bonus).forEach(stat => {
+                    if (character.stats[stat]) {
+                        character.stats[stat] += item.bonus[stat];
+                    }
+                });
+            }
+            
+            if (item.ac) {
+                character.ac += item.ac;
+            }
+            
+            party[charIndex] = character;
+            localStorage.setItem('aethermoorParty', JSON.stringify(party));
+            
+            updateCharacterInventory(charIndex);
+            updateEquipmentBonuses(charIndex);
+            updatePartyDisplay();
+            alert(`${item.name} equipado!`);
+        }
+
+        function updateEquipmentBonuses(charIndex) {
+            const party = JSON.parse(localStorage.getItem('aethermoorParty')) || [];
+            const character = party[charIndex];
+            
+            if (!character.equipment) {
+                document.getElementById('equipmentBonuses').innerHTML = '<div class="text-center text-gray-500">Nenhum equipamento</div>';
+                return;
+            }
+            
+            let bonusesHTML = '<h4 class="font-bold mb-2">Equipamentos Atuais:</h4>';
+            
+            Object.keys(character.equipment).forEach(slot => {
+                const item = character.equipment[slot];
+                if (item) {
+                    bonusesHTML += `
+                        <div class="p-2 bg-white rounded border mb-2">
+                            <div class="font-bold text-sm">${item.name}</div>
+                            <div class="text-xs text-gray-600">${slot}</div>
+                        </div>
+                    `;
+                }
+            });
+            
+            document.getElementById('equipmentBonuses').innerHTML = bonusesHTML;
+        }
+
+        // Monster functions
+        function generateMonster() {
+            const cr = parseInt(document.getElementById('monsterCR').value);
+            const type = document.getElementById('monsterType').value;
+            
+            const monsterNames = {
+                humanoid: ['Orc Guerreiro', 'Bandido Veterano', 'Cultista Sombrio', 'Guarda Elite'],
+                beast: ['Urso Pardo', 'Lobo Alfa', 'Águia Gigante', 'Javali Selvagem'],
+                undead: ['Esqueleto Campeão', 'Zumbi Berserker', 'Espectro Sombrio', 'Lich Menor'],
+                dragon: ['Dragão Jovem', 'Dragonete', 'Wyrm Ancião', 'Dragão Sombrio'],
+                elemental: ['Elemental do Fogo', 'Elemental da Terra', 'Elemental do Ar', 'Elemental da Água'],
+                fiend: ['Demônio Menor', 'Diabo Guerreiro', 'Succubus', 'Balor'],
+                giant: ['Gigante das Colinas', 'Gigante de Pedra', 'Gigante do Gelo', 'Gigante do Fogo']
+            };
+            
+            const names = monsterNames[type] || monsterNames.humanoid;
+            const name = names[Math.floor(Math.random() * names.length)];
+            
+            // Calculate stats based on CR
+            const baseHP = cr * 15 + rollDice(10, cr).total;
+            const baseAC = 10 + Math.floor(cr / 2);
+            const attackBonus = Math.floor(cr / 2) + 2;
+            const damage = `${Math.max(1, Math.floor(cr/2))}d8+${Math.floor(cr/2)}`;
+            
+            const abilities = [
+                'Ataque Múltiplo', 'Regeneração', 'Resistência Mágica', 'Voo', 'Invisibilidade',
+                'Sopro Elemental', 'Aura de Medo', 'Teleporte', 'Invocação', 'Cura Rápida'
+            ];
+            
+            const randomAbilities = [];
+            const numAbilities = Math.min(3, Math.max(1, Math.floor(cr / 3)));
+            for (let i = 0; i < numAbilities; i++) {
+                const ability = abilities[Math.floor(Math.random() * abilities.length)];
+                if (!randomAbilities.includes(ability)) {
+                    randomAbilities.push(ability);
+                }
+            }
+            
+            document.getElementById('generatedMonster').innerHTML = `
+                <div class="space-y-3">
+                    <h4 class="font-bold text-lg text-red-800">${name} (CR ${cr})</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <div><strong>Pontos de Vida:</strong> ${baseHP}</div>
+                        <div><strong>Classe de Armadura:</strong> ${baseAC}</div>
+                        <div><strong>Bônus de Ataque:</strong> +${attackBonus}</div>
+                        <div><strong>Dano:</strong> ${damage}</div>
+                    </div>
+                    <div>
+                        <strong>Habilidades Especiais:</strong>
+                        <ul class="list-disc ml-4 text-sm">
+                            ${randomAbilities.map(ability => `<li>${ability}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="mt-4 p-3 bg-red-100 rounded">
+                        <strong>Dica de Combate:</strong> Use as habilidades especiais para criar desafios únicos e memoráveis.
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateCombatRewards() {
+            const rewards = [];
+            
+            // Experience
+            const exp = rollDice(100, 1, 50).total;
+            rewards.push(`${exp} pontos de experiência`);
+            
+            // Gold
+            const gold = rollDice(20, 2, 10).total;
+            rewards.push(`${gold} moedas de ouro`);
+            
+            // Random item chance
+            if (rollDice(100).total <= 30) { // 30% chance
+                const categories = Object.keys(equipmentDatabase);
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                const items = equipmentDatabase[randomCategory];
+                const randomItem = items[Math.floor(Math.random() * items.length)];
+                rewards.push(`Item encontrado: ${randomItem.name} (${randomItem.rarity})`);
+            }
+            
+            // Stat boost chance
+            if (rollDice(100).total <= 15) { // 15% chance
+                const stats = ['Força', 'Agilidade', 'Inteligência', 'Carisma', 'Resistência', 'Sorte'];
+                const randomStat = stats[Math.floor(Math.random() * stats.length)];
+                rewards.push(`Bônus permanente: +1 ${randomStat} para um personagem`);
+            }
+            
+            document.getElementById('combatRewards').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="font-bold text-yellow-800">🏆 Recompensas de Combate:</h4>
+                    <ul class="list-disc ml-4 space-y-1">
+                        ${rewards.map(reward => `<li>${reward}</li>`).join('')}
+                    </ul>
+                    <div class="mt-3 p-2 bg-yellow-100 rounded text-sm">
+                        <strong>Dica:</strong> Distribua as recompensas entre os personagens do grupo conforme apropriado.
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show world section by default
+            showSection('world');
+            
+            // Load party data
+            updatePartyDisplay();
+            updateCharacterSelects();
+            updateEquipmentList();
+            
+            // Load saved character if exists
+            const savedChar = localStorage.getItem('aethermoorCharacter');
+            if (savedChar) {
+                currentCharacter = JSON.parse(savedChar);
+                // Update displays if needed
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'970ab751108964a9',t:'MTc1NTQ0OTkwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
